@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Zarahi 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: black;
+  overflow: hidden;
+  font-family: Arial;
+  color: #00f7ff;
+}
+
+.container {
+  text-align: center;
+}
+
+h1 {
+  font-size: 3em;
+  text-shadow: 0 0 20px #00f7ff, 0 0 40px #00f7ff;
+}
+
+.snoopy {
+  font-size: 5em;
+  cursor: pointer;
+}
+
+.heart {
+  position: absolute;
+  font-size: 25px;
+  animation: subir 2s linear forwards;
+}
+
+@keyframes subir {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-200px); opacity: 0; }
+}
+
+.mensaje {
+  margin-top: 20px;
+  font-size: 1.5em;
+  opacity: 0;
+  transition: 1s;
+}
+
+.mostrar {
+  opacity: 1;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <h1>Zarahi 💖</h1>
+  <div class="snoopy" onclick="amor()">🐶💋</div>
+  <div id="msg" class="mensaje">Te amo muchísimo 💕</div>
+</div>
+
+<script>
+function amor() {
+  document.getElementById("msg").classList.add("mostrar");
+
+  for (let i = 0; i < 20; i++) {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💖";
+
+    h.style.left = Math.random() * window.innerWidth + "px";
+    h.style.top = (window.innerHeight / 2) + "px";
+
+    document.body.appendChild(h);
+
+    setTimeout(() => h.remove(), 2000);
+  }
+}
+</script>
+
+</body>
+</html>
